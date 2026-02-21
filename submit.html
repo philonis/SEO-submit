@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;">
+    <title>SEO & AI 一键提交助手 (含国产AI适配)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 font-sans">
+    <div class="max-w-6xl mx-auto py-12 px-4">
+        <div class="mb-10 text-center">
+            <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500 mb-2">SEO & AI Multi-Submitter</h1>
+            <p class="text-slate-500 text-lg">集成全球搜索引擎与国产 AI (元宝/豆包/DeepSeek) 适配方案</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-4 space-y-6">
+                <div class="glass-morphism p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold mb-4 flex items-center text-slate-700">
+                        <span class="mr-2">⚙️</span> 站点管理
+                    </h2>
+                    
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">选择站点</label>
+                        <div class="flex gap-2">
+                            <select id="siteSelector" class="flex-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none text-sm bg-white">
+                                <option value="">-- 加载站点列表 --</option>
+                            </select>
+                            <button id="addSiteBtn" class="px-3 py-2 bg-teal-500 text-white rounded-lg hover:bg-teal-600 text-sm" title="添加新站点">+</button>
+                            <button id="deleteSiteBtn" class="px-3 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 text-sm" title="删除当前站点">−</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">站点名称</label>
+                            <input id="siteName" type="text" placeholder="我的网站" 
+                                   class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">站点主域名</label>
+                            <input id="siteUrl" type="text" placeholder="https://example.com" 
+                                   class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none text-sm">
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="block text-xs font-bold text-blue-600 uppercase">IndexNow Key (Bing/AI)</label>
+                                <a href="https://www.bing.com/webmasters/indexnow" target="_blank" rel="noopener noreferrer" class="text-[10px] text-blue-500 hover:underline">获取 ↗</a>
+                            </div>
+                            <input id="indexNowKey" type="text" placeholder="32位密钥" 
+                                   class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none text-sm">
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="block text-xs font-bold text-red-500 uppercase">Baidu Token</label>
+                                <a href="https://ziyuan.baidu.com/linksubmit/index" target="_blank" rel="noopener noreferrer" class="text-[10px] text-red-500 hover:underline">获取 ↗</a>
+                            </div>
+                            <input id="baiduToken" type="password" placeholder="Baidu API Token" 
+                                   class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none text-sm">
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="block text-xs font-bold text-teal-600 uppercase">头条 Token</label>
+                                <a href="https://zhanzhang.toutiao.com/" target="_blank" rel="noopener noreferrer" class="text-[10px] text-teal-500 hover:underline">获取 ↗</a>
+                            </div>
+                            <input id="toutiaoToken" type="password" placeholder="头条站长平台 Token" 
+                                   class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none text-sm">
+                        </div>
+                    </div>
+                    <button id="saveConfig" class="w-full mt-6 bg-slate-800 text-white py-2 rounded-lg hover:bg-slate-700 transition text-sm font-bold tracking-widest">保存当前站点配置</button>
+                </div>
+
+                <div class="bg-gradient-to-br from-teal-500 to-blue-600 p-6 rounded-2xl shadow-lg text-white">
+                    <h2 class="text-xl font-bold mb-3 flex items-center">
+                        <span class="mr-2">🇨🇳</span> 国产 AI 适配
+                    </h2>
+                    <ul class="space-y-3 text-xs leading-relaxed">
+                        <li class="flex items-start">
+                            <span class="mr-2">●</span>
+                            <div><strong>元宝 (腾讯):</strong> 优先抓取微信公众号。建议通过公众号发布链接。</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2">●</span>
+                            <div><strong>豆包 (字节):</strong> 依赖头条搜索，需配置头条 Token。</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2">●</span>
+                            <div><strong>DeepSeek:</strong> 抓取 Bing 索引及自研爬虫。务必配置 IndexNow。</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl text-xs text-amber-800">
+                    <strong>⚠️ 安全提示：</strong>配置信息保存在本地浏览器中，请勿在公共电脑上保存敏感 Token。
+                </div>
+            </div>
+
+            <div class="lg:col-span-8 space-y-6">
+                <div class="glass-morphism p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center">
+                        <span class="mr-3">🚀</span> 批量下发中心
+                    </h2>
+                    
+                    <div class="mb-6">
+                        <textarea id="urlList" rows="8" 
+                                  placeholder="输入待提交 URL，每行一个...&#10;示例：&#10;https://example.com/page1&#10;https://example.com/page2" 
+                                  class="w-full p-4 border-2 border-slate-100 rounded-2xl focus:border-blue-400 outline-none font-mono text-sm transition-all bg-slate-50/50"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                        <div class="p-3 border rounded-xl bg-blue-50/50">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" id="checkBing" checked class="w-4 h-4 text-blue-600">
+                                <span class="font-bold text-sm text-blue-700">Bing/DeepSeek</span>
+                            </label>
+                        </div>
+                        <div class="p-3 border rounded-xl bg-red-50/50">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" id="checkBaidu" checked class="w-4 h-4 text-red-600">
+                                <span class="font-bold text-sm text-red-700">Baidu</span>
+                            </label>
+                        </div>
+                        <div class="p-3 border rounded-xl bg-teal-50/50">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" id="checkToutiao" checked class="w-4 h-4 text-teal-600">
+                                <span class="font-bold text-sm text-teal-700">头条/豆包</span>
+                            </label>
+                        </div>
+                        <div class="p-3 border rounded-xl bg-slate-100">
+                            <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer" 
+                               class="flex items-center space-x-2 cursor-pointer hover:text-blue-600 transition">
+                                <span class="font-bold text-sm">Google ↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <button id="submitBtn" class="w-full bg-slate-900 text-white py-4 rounded-2xl text-xl font-bold shadow-xl hover:bg-black transition-all transform active:scale-95">
+                        同步分发至搜索引擎与 AI
+                    </button>
+                </div>
+
+                <div class="bg-slate-900 rounded-2xl p-6 shadow-2xl overflow-hidden border border-slate-800">
+                    <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-3">
+                        <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Global Sync Status</span>
+                        <div class="flex space-x-2">
+                            <button id="clearLog" class="text-[10px] text-slate-500 hover:text-slate-300 transition">清除日志</button>
+                        </div>
+                    </div>
+                    <div id="logConsole" class="h-44 overflow-y-auto font-mono text-xs leading-relaxed text-slate-400">
+                        <div class="text-teal-500">> 系统就绪。等待分发任务...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const logConsole = document.getElementById('logConsole');
+        const submitBtn = document.getElementById('submitBtn');
+        const siteSelector = document.getElementById('siteSelector');
+        let isSubmitting = false;
+        let sites = [];
+        let currentSiteIndex = -1;
+
+        const STORAGE_KEY = 'seo_submit_sites_v3';
+
+        function simpleEncode(str) {
+            if (!str) return '';
+            return btoa(encodeURIComponent(str).split('').reverse().join(''));
+        }
+
+        function simpleDecode(str) {
+            if (!str) return '';
+            try {
+                return decodeURIComponent(atob(str).split('').reverse().join(''));
+            } catch {
+                return '';
+            }
+        }
+
+        function log(msg, type = 'info') {
+            const time = new Date().toLocaleTimeString();
+            let color = 'text-slate-400';
+            if (type === 'success') color = 'text-green-400 font-bold';
+            if (type === 'error') color = 'text-red-400';
+            if (type === 'warn') color = 'text-yellow-400';
+            if (type === 'sys') color = 'text-teal-400';
+            
+            const entry = document.createElement('div');
+            entry.className = `mb-1 ${color}`;
+            entry.innerHTML = `<span class="opacity-30">[${time}]</span> ${msg}`;
+            logConsole.appendChild(entry);
+            logConsole.scrollTop = logConsole.scrollHeight;
+        }
+
+        function clearLog() {
+            logConsole.innerHTML = '<div class="text-teal-500">> 日志已清除</div>';
+        }
+
+        function isValidUrl(string) {
+            try {
+                const url = new URL(string);
+                return url.protocol === 'http:' || url.protocol === 'https:';
+            } catch {
+                return false;
+            }
+        }
+
+        function validateUrls(urls) {
+            const validUrls = [];
+            const invalidUrls = [];
+            
+            urls.forEach(url => {
+                if (isValidUrl(url)) {
+                    validUrls.push(url);
+                } else if (url.trim().length > 0) {
+                    invalidUrls.push(url);
+                }
+            });
+
+            return { validUrls, invalidUrls };
+        }
+
+        function setSubmitButtonState(disabled) {
+            isSubmitting = disabled;
+            submitBtn.disabled = disabled;
+            if (disabled) {
+                submitBtn.classList.add('btn-disabled');
+                submitBtn.textContent = '提交中...';
+            } else {
+                submitBtn.classList.remove('btn-disabled');
+                submitBtn.textContent = '同步分发至搜索引擎与 AI';
+            }
+        }
+
+        function updateSiteSelector() {
+            siteSelector.innerHTML = '';
+            if (sites.length === 0) {
+                const option = document.createElement('option');
+                option.value = '';
+                option.textContent = '-- 暂无站点，请添加 --';
+                siteSelector.appendChild(option);
+                return;
+            }
+            
+            sites.forEach((site, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = site.name || site.siteUrl || `站点 ${index + 1}`;
+                siteSelector.appendChild(option);
+            });
+        }
+
+        function loadSiteToForm(index) {
+            if (index < 0 || index >= sites.length) {
+                document.getElementById('siteName').value = '';
+                document.getElementById('siteUrl').value = '';
+                document.getElementById('indexNowKey').value = '';
+                document.getElementById('baiduToken').value = '';
+                document.getElementById('toutiaoToken').value = '';
+                return;
+            }
+            
+            const site = sites[index];
+            document.getElementById('siteName').value = site.name || '';
+            document.getElementById('siteUrl').value = site.siteUrl || '';
+            document.getElementById('indexNowKey').value = simpleDecode(site.indexNowKey);
+            document.getElementById('baiduToken').value = simpleDecode(site.baiduToken);
+            document.getElementById('toutiaoToken').value = simpleDecode(site.toutiaoToken);
+        }
+
+        function saveCurrentSite() {
+            if (currentSiteIndex < 0 || currentSiteIndex >= sites.length) {
+                log('请先选择或添加一个站点', 'warn');
+                return;
+            }
+            
+            sites[currentSiteIndex] = {
+                name: document.getElementById('siteName').value.trim(),
+                siteUrl: document.getElementById('siteUrl').value.trim(),
+                indexNowKey: simpleEncode(document.getElementById('indexNowKey').value),
+                baiduToken: simpleEncode(document.getElementById('baiduToken').value),
+                toutiaoToken: simpleEncode(document.getElementById('toutiaoToken').value)
+            };
+            
+            saveSitesToStorage();
+            updateSiteSelector();
+            siteSelector.value = currentSiteIndex;
+            log(`站点 "${sites[currentSiteIndex].name || sites[currentSiteIndex].siteUrl}" 配置已保存`, 'success');
+        }
+
+        function addNewSite() {
+            const newSite = {
+                name: '新站点',
+                siteUrl: '',
+                indexNowKey: '',
+                baiduToken: '',
+                toutiaoToken: ''
+            };
+            sites.push(newSite);
+            currentSiteIndex = sites.length - 1;
+            saveSitesToStorage();
+            updateSiteSelector();
+            siteSelector.value = currentSiteIndex;
+            loadSiteToForm(currentSiteIndex);
+            log('已添加新站点，请配置站点信息', 'sys');
+        }
+
+        function deleteCurrentSite() {
+            if (currentSiteIndex < 0 || currentSiteIndex >= sites.length) {
+                log('请先选择要删除的站点', 'warn');
+                return;
+            }
+            
+            const siteName = sites[currentSiteIndex].name || sites[currentSiteIndex].siteUrl || `站点 ${currentSiteIndex + 1}`;
+            if (!confirm(`确定要删除站点 "${siteName}" 吗？`)) {
+                return;
+            }
+            
+            sites.splice(currentSiteIndex, 1);
+            currentSiteIndex = sites.length > 0 ? Math.min(currentSiteIndex, sites.length - 1) : -1;
+            saveSitesToStorage();
+            updateSiteSelector();
+            
+            if (currentSiteIndex >= 0) {
+                siteSelector.value = currentSiteIndex;
+                loadSiteToForm(currentSiteIndex);
+            } else {
+                loadSiteToForm(-1);
+            }
+            log(`站点 "${siteName}" 已删除`, 'sys');
+        }
+
+        function saveSitesToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(sites));
+            } catch (error) {
+                log('保存失败: ' + error.message, 'error');
+            }
+        }
+
+        function loadSitesFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    sites = JSON.parse(saved);
+                    if (!Array.isArray(sites)) {
+                        sites = [];
+                    }
+                }
+            } catch (error) {
+                sites = [];
+                localStorage.removeItem(STORAGE_KEY);
+                log('配置加载失败，已重置', 'warn');
+            }
+        }
+
+        async function submitToIndexNow(urls, key) {
+            const url = `https://www.bing.com/indexnow?url=${encodeURIComponent(urls[0])}&key=${encodeURIComponent(key)}`;
+            
+            try {
+                const response = await fetch(url, { method: 'GET' });
+                if (response.status === 200) {
+                    return { success: true, message: 'IndexNow 提交成功' };
+                } else if (response.status === 202) {
+                    return { success: true, message: 'IndexNow 已接受请求 (202)' };
+                } else if (response.status === 403) {
+                    return { success: false, message: 'IndexNow Key 无效 (403)' };
+                } else {
+                    return { success: false, message: `IndexNow 返回状态码: ${response.status}` };
+                }
+            } catch (error) {
+                if (error.message.includes('CORS') || error.message.includes('fetch')) {
+                    return { 
+                        success: false, 
+                        message: '网络请求被阻止 (可能是 CORS 限制)，请尝试使用服务端代理',
+                        corsError: true
+                    };
+                }
+                return { success: false, message: `IndexNow 请求失败: ${error.message}` };
+            }
+        }
+
+        async function submitToBaidu(urls, site, token) {
+            const apiUrl = `http://data.zz.baidu.com/urls?site=${encodeURIComponent(site)}&token=${encodeURIComponent(token)}`;
+            
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain'
+                    },
+                    body: urls.join('\n')
+                });
+                
+                const data = await response.json();
+                
+                if (data.success !== undefined) {
+                    return { success: true, message: `百度推送成功: ${data.success} 条` };
+                } else if (data.error) {
+                    return { success: false, message: `百度推送失败: ${data.message || data.error}` };
+                } else {
+                    return { success: true, message: `百度推送完成: ${JSON.stringify(data)}` };
+                }
+            } catch (error) {
+                if (error.message.includes('CORS') || error.message.includes('fetch') || error.message.includes('NetworkError')) {
+                    return { 
+                        success: false, 
+                        message: '百度 API 需要服务端代理 (CORS 限制)',
+                        corsError: true
+                    };
+                }
+                return { success: false, message: `百度请求失败: ${error.message}` };
+            }
+        }
+
+        async function submitToToutiao(urls, token) {
+            const apiUrl = `https://zhanzhang.toutiao.com/ping?url=${encodeURIComponent(urls.join(','))}&token=${encodeURIComponent(token)}`;
+            
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'GET'
+                });
+                
+                if (response.ok) {
+                    return { success: true, message: `头条推送成功` };
+                } else {
+                    return { success: false, message: `头条返回状态码: ${response.status}` };
+                }
+            } catch (error) {
+                return { 
+                    success: false, 
+                    message: '头条 API 需要服务端代理 (CORS 限制)',
+                    corsError: true
+                };
+            }
+        }
+
+        async function submitToEngines() {
+            if (isSubmitting) {
+                log('请等待当前任务完成...', 'warn');
+                return;
+            }
+
+            const siteUrl = document.getElementById('siteUrl').value.trim();
+            const indexNowKey = document.getElementById('indexNowKey').value.trim();
+            const baiduToken = document.getElementById('baiduToken').value.trim();
+            const toutiaoToken = document.getElementById('toutiaoToken').value.trim();
+            const rawUrls = document.getElementById('urlList').value.split('\n').map(u => u.trim()).filter(u => u.length > 0);
+
+            if (!rawUrls.length) {
+                log('错误：请输入至少一个 URL', 'error');
+                return;
+            }
+
+            if (!siteUrl) {
+                log('错误：请配置站点主域名', 'error');
+                return;
+            }
+
+            const { validUrls, invalidUrls } = validateUrls(rawUrls);
+
+            if (invalidUrls.length > 0) {
+                log(`警告：${invalidUrls.length} 个无效 URL 已被忽略`, 'warn');
+            }
+
+            if (validUrls.length === 0) {
+                log('错误：没有有效的 URL 可以提交', 'error');
+                return;
+            }
+
+            log(`准备提交 ${validUrls.length} 个有效 URL...`, 'sys');
+            setSubmitButtonState(true);
+
+            const results = {
+                success: 0,
+                failed: 0,
+                skipped: 0
+            };
+
+            try {
+                if (document.getElementById('checkBing').checked) {
+                    if (indexNowKey) {
+                        log('正在提交到 IndexNow (Bing/DeepSeek)...');
+                        const result = await submitToIndexNow(validUrls, indexNowKey);
+                        if (result.success) {
+                            log(result.message, 'success');
+                            results.success++;
+                        } else {
+                            log(result.message, result.corsError ? 'warn' : 'error');
+                            if (result.corsError) {
+                                log('提示：请使用后端代理或手动访问 https://www.bing.com/webmasters/indexnow', 'sys');
+                            }
+                            results.failed++;
+                        }
+                    } else {
+                        log('Bing 跳过：缺失 IndexNow Key', 'warn');
+                        results.skipped++;
+                    }
+                }
+
+                if (document.getElementById('checkBaidu').checked) {
+                    if (baiduToken) {
+                        log('正在提交到百度...');
+                        const result = await submitToBaidu(validUrls, siteUrl, baiduToken);
+                        if (result.success) {
+                            log(result.message, 'success');
+                            results.success++;
+                        } else {
+                            log(result.message, result.corsError ? 'warn' : 'error');
+                            if (result.corsError) {
+                                log('提示：百度 API 不支持跨域，请使用后端代理或手动提交', 'sys');
+                                log('手动提交地址: https://ziyuan.baidu.com/linksubmit/url', 'sys');
+                            }
+                            results.failed++;
+                        }
+                    } else {
+                        log('百度跳过：缺失 Token', 'warn');
+                        results.skipped++;
+                    }
+                }
+
+                if (document.getElementById('checkToutiao').checked) {
+                    if (toutiaoToken) {
+                        log('正在提交到头条 (豆包数据源)...');
+                        const result = await submitToToutiao(validUrls, toutiaoToken);
+                        if (result.success) {
+                            log(result.message, 'success');
+                            results.success++;
+                        } else {
+                            log(result.message, result.corsError ? 'warn' : 'error');
+                            if (result.corsError) {
+                                log('提示：头条 API 可能需要服务端代理', 'sys');
+                            }
+                            results.failed++;
+                        }
+                    } else {
+                        log('头条跳过：缺失 Token', 'warn');
+                        results.skipped++;
+                    }
+                }
+
+                log('─────────────────────────────', 'sys');
+                log(`分发完成: 成功 ${results.success} | 失败 ${results.failed} | 跳过 ${results.skipped}`, 'sys');
+
+            } finally {
+                setSubmitButtonState(false);
+            }
+        }
+
+        siteSelector.addEventListener('change', (e) => {
+            const index = parseInt(e.target.value);
+            if (!isNaN(index) && index >= 0) {
+                currentSiteIndex = index;
+                loadSiteToForm(index);
+                log(`已切换到站点: ${sites[index].name || sites[index].siteUrl}`, 'sys');
+            }
+        });
+
+        document.getElementById('addSiteBtn').addEventListener('click', addNewSite);
+        document.getElementById('deleteSiteBtn').addEventListener('click', deleteCurrentSite);
+        document.getElementById('saveConfig').addEventListener('click', saveCurrentSite);
+        document.getElementById('submitBtn').addEventListener('click', submitToEngines);
+        document.getElementById('clearLog').addEventListener('click', clearLog);
+
+        window.addEventListener('load', () => {
+            loadSitesFromStorage();
+            updateSiteSelector();
+            
+            if (sites.length > 0) {
+                currentSiteIndex = 0;
+                siteSelector.value = 0;
+                loadSiteToForm(0);
+                log(`已加载 ${sites.length} 个站点配置`, 'sys');
+            } else {
+                log('暂无站点配置，请点击 "+" 添加新站点', 'sys');
+            }
+        });
+    </script>
+</body>
+</html>
