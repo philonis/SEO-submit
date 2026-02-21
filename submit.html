@@ -277,7 +277,7 @@
             document.getElementById('siteName').value = site.name || '';
             document.getElementById('siteUrl').value = site.siteUrl || '';
             document.getElementById('indexNowKey').value = simpleDecode(site.indexNowKey);
-            document.getElementById('baiduToken').value = simpleDecode(site.baiduToken);
+            document.getElementById('baiduToken').value = site.baiduToken || '';
             document.getElementById('toutiaoToken').value = simpleDecode(site.toutiaoToken);
         }
 
@@ -291,7 +291,7 @@
                 name: document.getElementById('siteName').value.trim(),
                 siteUrl: document.getElementById('siteUrl').value.trim(),
                 indexNowKey: simpleEncode(document.getElementById('indexNowKey').value),
-                baiduToken: simpleEncode(document.getElementById('baiduToken').value),
+                baiduToken: document.getElementById('baiduToken').value.trim(),
                 toutiaoToken: simpleEncode(document.getElementById('toutiaoToken').value)
             };
             
